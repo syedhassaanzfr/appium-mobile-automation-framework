@@ -1,0 +1,13 @@
+target/
+test-output/
+screenshots/
+logs/
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+apps/*.apk
+apps/*.app
+apps/*.ipa
+apps/*.zip
