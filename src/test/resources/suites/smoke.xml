@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Smoke">
+  <listeners>
+    <listener class-name="com.framework.listeners.FailureEvidenceListener"/>
+  </listeners>
+  <test name="Smoke (platform from -Dplatform, default android)">
+    <groups>
+      <run>
+        <include name="smoke"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.framework.tests.LoginTests"/>
+      <class name="com.framework.tests.ProductsTests"/>
+    </classes>
+  </test>
+</suite>
