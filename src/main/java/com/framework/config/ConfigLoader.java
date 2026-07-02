@@ -2,7 +2,9 @@ package com.framework.config;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Map;
 import java.util.Properties;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Layered configuration: config.properties -> platform properties -> -D system properties.
@@ -11,7 +13,8 @@ import java.util.Properties;
  */
 public final class ConfigLoader {
 
-    private static volatile Properties properties;
+    // Cached per platform so android and ios suites can run in the same JVM.
+    private static final Map<String, Properties> CACHE = new ConcurrentHashMap<>();
 
     private ConfigLoader() {
     }
@@ -43,17 +46,12 @@ public final class ConfigLoader {
     }
 
     private static Properties load() {
-        if (properties == null) {
-            synchronized (ConfigLoader.class) {
-                if (properties == null) {
-                    Properties merged = new Properties();
-                    loadInto(merged, "config/config.properties");
-                    loadInto(merged, "config/" + platform() + ".properties");
-                    properties = merged;
-                }
-            }
-        }
-        return properties;
+        return CACHE.computeIfAbsent(platform(), platform -> {
+            Properties merged = new Properties();
+            loadInto(merged, "config/config.properties");
+            loadInto(merged, "config/" + platform + ".properties");
+            return merged;
+        });
     }
 
     private static void loadInto(Properties target, String resource) {
